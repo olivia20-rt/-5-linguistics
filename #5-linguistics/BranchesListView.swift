@@ -10,33 +10,60 @@ import SwiftUI
 struct BranchesListView: View {
     var body: some View {
         NavigationStack {
-            List(branchesData) { branch in
-                // 點擊後切換頁面並傳遞 branch 資料
-                NavigationLink {
-                    BranchDetailView(branch: branch)
-                } label: {
-                    HStack(spacing: 16) {
-                        Image(systemName: branch.icon)
-                            .font(.title2)
-                            .foregroundStyle(.indigo)
-                            .frame(width: 36)
-                        
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text(branch.title)
-                                .font(.headline)
-                            Text(branch.chineseTitle)
-                                .font(.subheadline)
-                                .foregroundStyle(.secondary)
+            ZStack {
+                AppBackgroundView()
+
+                VStack(alignment: .leading, spacing: 0) {
+                    List(branchesData) { branch in
+                        NavigationLink {
+                            BranchDetailView(branch: branch)
+                        } label: {
+                            HStack(spacing: 16) {
+                                Image(systemName: branch.icon)
+                                    .font(.title2)
+                                    .foregroundStyle(.brown)
+                                    .frame(width: 36)
+
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text(branch.title)
+                                        .font(.headline)
+                                    Text(branch.chineseTitle)
+                                        .font(.subheadline)
+                                        .foregroundStyle(.secondary)
+                                }
+                            }
+                            .padding(.vertical, 8)
                         }
+                        .listRowBackground(Color.clear)
                     }
-                    .padding(.vertical, 6)
+                    .listStyle(.plain)
+                    .scrollContentBackground(.hidden)
+                    .padding(.top, 12)
+                    .frame(maxHeight: 330)
+
+                    Spacer()
+
+                    // 下方 SF Symbols 裝飾與提示字
+                    VStack(spacing: 14) {
+                        HStack(spacing: 28) {
+                            Image(systemName: "waveform")
+                            Image(systemName: "puzzlepiece.extension")
+                            Image(systemName: "tree")
+                            Image(systemName: "bubble.left.and.bubble.right")
+                        }
+                        .font(.title2)
+                        .foregroundStyle(.brown.opacity(0.45))
+
+                        Text("點擊任一分支查看定義與參考資源")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(.bottom, 40)
                 }
             }
-            .navigationTitle("Core Branches") // Navigation Bar 標題
+            .navigationTitle("Core Branches")
+            .navigationBarTitleDisplayMode(.inline)
         }
     }
-}
-
-#Preview {
-    BranchesListView()
 }

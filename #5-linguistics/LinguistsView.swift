@@ -6,37 +6,41 @@
 //
 
 import SwiftUI
-import WebKit
 
 struct LinguistsView: View {
     var body: some View {
         NavigationStack {
-            List(linguistsData) { linguist in
-                NavigationLink {
-                    // 點擊後直接顯示維基百科網頁
-                    if let url = URL(string: linguist.wikiURL) {
-                        WebView(url: url)
-                            .navigationTitle(linguist.name)
-                            .navigationBarTitleDisplayMode(.inline)
+            ZStack {
+                AppBackgroundView()
+
+                List(linguistsData) { linguist in
+                    NavigationLink {
+                        LinguistDetailView(linguist: linguist)
+                    } label: {
+                        HStack(spacing: 14) {
+                            Image(systemName: "person.text.rectangle")
+                                .font(.title2)
+                                .foregroundStyle(.brown)
+                                .frame(width: 34)
+
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text(linguist.name)
+                                    .font(.headline)
+                                Text(linguist.field)
+                                    .font(.subheadline)
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                        .padding(.vertical, 8)
                     }
-                } label: {
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text(linguist.name)
-                            .font(.headline)
-                        Text(linguist.contribution)
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
-                            .lineLimit(2)
-                    }
-                    .padding(.vertical, 6)
+                    .listRowBackground(Color.clear)
                 }
+                .listStyle(.plain)
+                .scrollContentBackground(.hidden)
+                .padding(.top, 12)
             }
-            .navigationTitle("Famous Linguists")
+            .navigationTitle("Key Linguists")
+            .navigationBarTitleDisplayMode(.inline)
         }
     }
 }
-
-#Preview {
-    LinguistsView()
-}
-
